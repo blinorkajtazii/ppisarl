@@ -20,6 +20,7 @@ export interface BeforeAfterPair {
   type: 'before-after'
   id: string
   switcherLabel: string
+  switcherLabelEn: string
   before: ProjectImage
   after: ProjectImage
   ratio: string
@@ -38,6 +39,7 @@ export const pairs: BeforeAfterPair[] = [
     type: 'before-after',
     id: 'sejour',
     switcherLabel: 'Séjour',
+    switcherLabelEn: 'Living room',
     before: {
       src: img('chantier-sejour'),
       alt: 'Séjour en plaques de plâtre avant enduit, avec couloir',
@@ -66,6 +68,7 @@ export const pairs: BeforeAfterPair[] = [
     type: 'before-after',
     id: 'mur-decoratif',
     switcherLabel: 'Mur décoratif',
+    switcherLabelEn: 'Feature wall',
     before: {
       src: img('chantier-ouverture'),
       alt: 'Mur en plaques avec ouverture circulaire avant peinture',

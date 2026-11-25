@@ -18,6 +18,7 @@ const emit = defineEmits<{
   hintUsed: []
 }>()
 
+const { language, copy } = useLanguage()
 const frame = ref<HTMLElement | null>(null)
 const position = ref(Math.max(0, Math.min(100, props.initial)))
 const isChangingPair = ref(false)
@@ -193,7 +194,7 @@ onBeforeUnmount(() => {
         <source :srcset="beforeWebp" type="image/webp" />
         <img
           :src="before.src"
-          :alt="before.alt"
+          :alt="language === 'en' ? before.altEn : before.alt"
           :width="before.width"
           :height="before.height"
           loading="lazy"
@@ -211,7 +212,7 @@ onBeforeUnmount(() => {
         <source :srcset="afterWebp" type="image/webp" />
         <img
           :src="after.src"
-          :alt="after.alt"
+          :alt="language === 'en' ? after.altEn : after.alt"
           :width="after.width"
           :height="after.height"
           loading="lazy"
@@ -224,17 +225,17 @@ onBeforeUnmount(() => {
     <span
       class="label before-after-slider__label before-after-slider__label--before"
       :class="{ 'before-after-slider__label--faded': position <= 12 }"
-    >Avant</span>
+    >{{ copy.common.before }}</span>
     <span
       class="label before-after-slider__label before-after-slider__label--after"
       :class="{ 'before-after-slider__label--faded': position >= 88 }"
-    >Après</span>
+    >{{ copy.common.after }}</span>
     <div class="before-after-slider__divider" :style="{ left: `${position}%` }" aria-hidden="true" />
     <div
       class="before-after-slider__handle"
       role="slider"
       tabindex="0"
-      aria-label="Comparer avant et après"
+      :aria-label="copy.common.compare"
       aria-valuemin="0"
       aria-valuemax="100"
       :aria-valuenow="Math.round(position)"

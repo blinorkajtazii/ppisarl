@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { pairs } from '~/data/projects'
 
-const { copy } = useLanguage()
+const { copy, language } = useLanguage()
 const selectedPairIndex = ref(0)
 const selectedPair = computed(() => pairs[selectedPairIndex.value]!)
 const comparisonHintUsed = ref(false)
@@ -22,7 +22,7 @@ useMotion()
           <img
             data-hero-img
             src="/img/salon-arche.jpg"
-            alt="Salon aux tons beige, avec une arche"
+            :alt="language === 'en' ? 'Living room in warm neutral tones with an arch' : 'Salon aux tons beige, avec une arche'"
             width="1408"
             height="786"
             fetchpriority="high"
@@ -41,10 +41,10 @@ useMotion()
     <section class="section wrap home-comparison">
       <div class="home-comparison__layout">
         <div class="home-comparison__copy">
-          <p class="label" data-reveal>Réalisations</p>
-          <h2 class="title" data-reveal>Du chantier <em>à la finition.</em></h2>
-          <p class="muted home-comparison__hint" data-reveal>Faites glisser pour comparer.</p>
-          <div class="home-comparison__switcher" data-reveal role="group" aria-label="Choisir une réalisation">
+          <p class="label" data-reveal>{{ copy.home.comparisonLabel }}</p>
+          <h2 class="title" data-reveal>{{ copy.home.comparisonTitle }} <em>{{ copy.home.comparisonTitleEmphasis }}</em></h2>
+          <p class="muted home-comparison__hint" data-reveal>{{ copy.home.comparisonHint }}</p>
+          <div class="home-comparison__switcher" data-reveal role="group" :aria-label="copy.home.chooseProject">
             <button
               v-for="(pair, index) in pairs"
               :key="pair.id"
@@ -54,17 +54,19 @@ useMotion()
               :aria-pressed="pair.id === selectedPair.id"
               @click="selectedPairIndex = index"
             >
-              {{ pair.switcherLabel }}
+              {{ language === 'en' ? pair.switcherLabelEn : pair.switcherLabel }}
             </button>
           </div>
           <Transition name="comparison-fade" mode="out-in">
             <div :key="selectedPair.id" class="home-comparison__caption" aria-live="polite">
-              <h3>{{ selectedPair.caption }}</h3>
-              <p v-if="selectedPair.description" class="muted">{{ selectedPair.description }}</p>
+              <h3>{{ language === 'en' ? selectedPair.captionEn : selectedPair.caption }}</h3>
+              <p v-if="language === 'en' ? selectedPair.descriptionEn : selectedPair.description" class="muted">
+                {{ language === 'en' ? selectedPair.descriptionEn : selectedPair.description }}
+              </p>
             </div>
           </Transition>
           <NuxtLink to="/realisations" class="link home-comparison__link" data-reveal>
-            Toutes les réalisations ↗
+            {{ copy.home.allProjects }}
           </NuxtLink>
         </div>
         <div class="home-comparison__slider" data-reveal>
